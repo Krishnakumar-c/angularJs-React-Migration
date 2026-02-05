@@ -1,0 +1,81 @@
+<div class="container">
+    <!-- Notification Toast -->
+    <div class="notification" ng-if="notification" ng-class="'notification-' + notification.type">
+        {{notification.message}}
+    </div>
+
+    <!-- Task Stats Dashboard -->
+    <div class="stats-panel">
+        <div class="stat-card">
+            <div class="stat-value">{{stats.total}}</div>
+            <div class="stat-label">Total Tasks</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{stats.pending}}</div>
+            <div class="stat-label">Pending</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{stats.completed}}</div>
+            <div class="stat-label">Completed</div>
+        </div>
+        <div class="stat-card priority">
+            <div class="stat-value">{{stats.highPriority}}</div>
+            <div class="stat-label">High Priority</div>
+        </div>
+    </div>
+
+    <!-- Add Task Form -->
+    <div class="add-task-form">
+        <h2>Add New Task</h2>
+        <div class="form-group">
+            <input type="text" ng-model="newTaskName" placeholder="Enter task name..." class="task-input"
+                ng-keyup="$event.keyCode == 13 && addTask()">
+
+            <select ng-model="newTaskPriority" class="priority-select">
+                <option value="low">Low Priority</option>
+                <option value="medium">Medium Priority</option>
+                <option value="high">High Priority</option>
+            </select>
+
+            <button ng-click="addTask()" class="btn-primary">
+                ➕ Add Task
+            </button>
+        </div>
+    </div>
+
+    <!-- Filter Controls -->
+    <div class="filter-controls">
+        <button ng-click="setFilter('all')" ng-class="{'active': filter === 'all'}" class="filter-btn">
+            All ({{tasks.length}})
+        </button>
+        <button ng-click="setFilter('active')" ng-class="{'active': filter === 'active'}" class="filter-btn">
+            Active ({{stats.pending}})
+        </button>
+        <button ng-click="setFilter('completed')" ng-class="{'active': filter === 'completed'}" class="filter-btn">
+            Completed ({{stats.completed}})
+        </button>
+
+        <button ng-click="clearCompleted()" ng-if="stats.completed > 0" class="btn-clear">
+            Clear Completed
+        </button>
+    </div>
+
+    <!-- Task List -->
+    <div class="task-list">
+        <div ng-if="getFilteredTasks().length === 0" class="empty-state">
+            <p ng-if="filter === 'all'">📝 No tasks yet. Add your first task above!</p>
+            <p ng-if="filter === 'active'">✨ No active tasks. Great job!</p>
+            <p ng-if="filter === 'completed'">📋 No completed tasks yet.</p>
+        </div>
+
+        <task-item ng-repeat="task in getFilteredTasks() track by task.id" task="task" on-delete="deleteTask(id)"
+            on-toggle="toggleComplete(task)">
+        </task-item>
+    </div>
+
+    <!-- Navigation -->
+    <div class="navigation">
+        <a href="#/">Tasks</a> |
+        <a href="#/about">About</a>
+    </div>
+</div>

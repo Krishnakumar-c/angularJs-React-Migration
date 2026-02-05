@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html ng-app="taskApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager - AngularJS (Legacy)</title>
+    
+    <!-- AngularJS 1.8.3 from CDN -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular-route.min.js"></script>
+    
+    <!-- Application CSS -->
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="app-header">
+        <h1>📝 Task Manager</h1>
+        <span class="framework-badge">AngularJS 1.x</span>
+    </div>
+    
+    <!-- Main view container -->
+    <div ng-view></div>
+    
+    <!-- Application JavaScript Files -->
+    <script src="app/app.js"></script>
+    <script src="app/services/taskService.js"></script>
+    <script src="app/controllers/taskController.js"></script>
+    <script src="app/directives/taskItem.js"></script>
+</body>
+</html>
